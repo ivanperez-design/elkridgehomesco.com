@@ -32,7 +32,9 @@
   <meta name="twitter:image" content="https://elkridgehomesco.com/assets/brand/erh-og-card.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/erh-exterior-02.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="assets/hero-system/homepage/hero-poster-900.webp" media="(max-width:760px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/hero-system/homepage/hero-poster-1600.webp" media="(min-width:761px)" fetchpriority="high">
+<style>@media(max-width:760px){.hero--brand .hero-img{background-image:url('assets/hero-system/homepage/hero-poster-900.webp')!important}.hero--brand .hero-video{display:none}}</style>
 <link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"GeneralContractor","name":"Elk Ridge Home LLC","url":"https://elkridgehomesco.com","sameAs":["https://maps.google.com/maps?cid=14895230277441864928","https://www.houzz.com/pro/ivan-perez34"],"hasMap":"https://maps.google.com/maps?cid=14895230277441864928","image":"https://elkridgehomesco.com/assets/brand/erh-og-card.png","telephone":"+19703936239","email":"info@elkridgehomesco.com","address":{"@type":"PostalAddress","addressLocality":"Steamboat Springs","addressRegion":"CO","postalCode":"80487","addressCountry":"US"},"areaServed":["Steamboat Springs CO","Old Town Steamboat Springs CO","Strawberry Park CO","Steamboat II CO","Catamount CO","Stagecoach CO","Clark CO","Hayden CO","Oak Creek CO","Yampa CO","Phippsburg CO","Milner CO","Yampa Valley CO","Routt County CO"],"priceRange":"$$$","openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"07:00","closes":"17:00"}}
@@ -125,9 +127,15 @@
 
 <main id="main">
 
-<!-- 2 · HERO — real crew photo, brand wordmark only (AI concept film removed 2026-12-01) -->
+<!-- 2 · HERO — cinematic concept→build→reveal film, brand wordmark only -->
 <section class="hero hero--brand" aria-label="Intro">
-  <div class="hero-img" role="img" aria-label="Log and stone mountain home exterior in winter, completed by our crew" style="background-image:url('assets/erh-exterior-02.jpg');background-position:center 38%"></div>
+  <!-- AI concept CINEMATIC hero (Higgsfield seedance morph clips + local AVFoundation assembly, 2026-06-18): premium 3D architectural model → real Steamboat build (foundation → framing → green sheathing → exterior finish) → aerial drone reveal of the finished home. Atmospheric concept hero ONLY; not a real ERH project; never caption as crew work or place in the proof gallery. Mobile plays the vertical cut; reduced-motion shows the poster still. -->
+  <div class="hero-img" role="img" aria-label="A custom Steamboat mountain home taking shape from a 3D architectural model through framing to the finished home revealed by drone" style="background-image:url('assets/hero-system/homepage/hero-poster-1600.webp')"></div>
+  <video class="hero-video" id="heroVideo" muted playsinline preload="none" aria-hidden="true"></video>
+  <script>/* phones and reduced-motion get the still poster only; desktop loads the clip after the page is up */
+  (function(){var v=document.getElementById('heroVideo');if(matchMedia('(max-width:760px), (prefers-reduced-motion: reduce)').matches){v.remove();return;}
+  v.poster='assets/hero-system/homepage/hero-poster-1600.webp';
+  addEventListener('load',function(){v.src='assets/hero-system/homepage/homepage-hero-desktop.mp4';v.autoplay=true;v.play&&v.play().catch(function(){});});})();</script>
   <div class="wrap hero-in hero-brand-in">
     <div class="hero-wordmark"><picture><source media="(max-width:760px)" srcset="assets/brand/erh-logo-horizontal-white-440.png"><img class="hero-logo" src="assets/brand/erh-logo-horizontal-white-880.webp" alt="Elk Ridge Home LLC" width="880" height="491"></picture></div>
     <p class="hero-phone"><a href="tel:+19703936239" data-evt="call">970-393-6239</a><small>Steamboat Springs · Routt County · Northwest Colorado</small></p>
