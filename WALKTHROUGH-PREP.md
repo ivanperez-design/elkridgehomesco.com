@@ -1,0 +1,64 @@
+# Guided request + walkthrough prep (built 2026-12-03)
+
+Why it exists: the estimate should be finished at the end of the walkthrough, not days later. That only works if the
+pricing inputs arrive before the visit. Two forms do it: a short request that captures the lead, then a job-specific
+questionnaire with photos.
+
+## What a visitor sees
+
+1. **`contact.html`** — the request, four screens, one tap each: project type, town, timing, then name / phone / email.
+   Sending it is the lead. Nothing else is asked first.
+2. **`walkthrough-prep.html`** — opens by itself after the request with "Got it. Your request is in." and the first
+   question for that project type. One question per screen, every one optional, "Not sure" where it helps, photos near
+   the end, name and phone already filled in.
+3. The seven ad landing pages keep their own forms. Their confirmation box now carries an "Answer a few quick
+   questions" button to the same page, with the name carried over.
+
+Short link for texts and emails: **`elkridgehomesco.com/prep`** (`prep.html` forwards to `walkthrough-prep.html`).
+Add `?type=kitchen` (or any slug below) to skip the project picker.
+
+Slugs: `new-home` `addition-remodel` `whole-home` `kitchen` `bathroom` `basement` `deck` `siding` `windows-doors`
+`weatherproofing` `roofing` `cleaning` `other`.
+
+## Where the answers land
+
+Both pipes a lead already uses (see `script.js`):
+
+| Pipe | What arrives | Subject |
+|---|---|---|
+| ERH-owned Apps Script | Email to info@ with the answers in the order asked, plus a row in the `leads` tab of ERH-Ads-Feed | `NEW WEBSITE LEAD (backup pipe) - <name> - WALKTHROUGH PREP - <type>` |
+| FormSubmit | Email to info@, one row per answer, photos attached | `WALKTHROUGH PREP — <type> — <name>` |
+
+- The `leads` tab gets a row per prep, marked `WALKTHROUGH PREP - <type>` in the project-type column, with no click
+  IDs. Filter on that prefix when counting leads. A `prep` tab would be cleaner; that is a change to the Apps Script.
+- **Photos travel through FormSubmit only.** They are shrunk to 1600 px in the browser (FormSubmit takes 10 MB of files
+  in all), sent one file per field (`photo_1`, `photo_2` …) into a hidden frame, so the visitor never leaves the page.
+  If FormSubmit does not accept them, the visitor is told to text the photos; the answers are already in by then.
+- Each email also carries `prep_json`: `{v:1, type, answers}` keyed by the question ids in `intake.js`. The bathroom ids
+  match `elk-ridge-intake/question-sets/bathroom.yaml` in the vault.
+
+## After the first deploy — once
+
+1. Send one prep from a phone with one photo attached.
+2. If an email "Action Required: Activate FormSubmit" arrives at info@, press **Activate Form** in it. Until then
+   FormSubmit holds what it receives (the Apps Script email still arrives).
+3. Confirm both emails landed and the photo is attached.
+
+## Analytics (GA4, same property)
+
+`erh_form_sent` still marks a confirmed lead and now fires on `walkthrough-prep.html` when the request came from
+`contact.html` (it is keyed on `?sent=1`, not on the page). New: `erh_prep_start` (first answer), `erh_prep` (send
+pressed), `erh_prep_sent` (confirmed), `erh_prep_type` (type picked on the page).
+
+## Changing it
+
+- Questions live in `intake.js`: `SETS` (per project type), then `HOME`, `WRAP`, `VISIT` (asked of every type).
+  `kind`: `one` (tap, moves on), `many`, `text`, `area`, `dims`. `skip` / `only` take slugs; `when` hides a question
+  until an earlier answer calls for it. Keep `short` unique within a flow — it is the row label in the email.
+- Booking link: a commented `BOOKING` line sits in the confirmation box of `walkthrough-prep.html`.
+- Site rules still apply to every string: no exclamation points, no dollar figures, no "free estimate".
+
+## Not verified
+
+Tested in headless Chrome at 320–414 px with the network stubbed (no real submission was sent). Not yet tried on a
+real iPhone, and FormSubmit's handling of several files in one post is taken from its documentation, not observed.

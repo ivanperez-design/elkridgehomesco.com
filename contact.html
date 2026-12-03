@@ -174,19 +174,19 @@
       <div class="reveal">
         <div class="eyebrow">Request a Consultation</div>
         <h2>Tell us about <em>your project</em>.</h2>
-        <p style="margin-top:14px">A few details get us started, and they help us come to your walkthrough already understanding the space. Required fields are marked with an asterisk; the rest just help us help you faster.</p>
+        <p style="margin-top:14px">A few taps, under a minute. Pick what fits, then tell us where to reach you.</p>
         <p><b>We review it and reach out the same business day.</b></p>
         <!-- REAL FORM (2026-08-15): posts via FormSubmit alias (activated 2026-08-17) to info@elkridgehomesco.com; _next redirects to ?sent=1 which shows the confirmation note (script.js). First-ever submission triggers FormSubmit's one-time activation email to info@ — click it, then the form is live. UTM/source hidden fields feed the lead ledger.
              Qualifier note (builder, not shown to clients): Type + Timeline + Budget-range are the gentle qualifier, framed as "so we can prepare." No minimum price is stated or implied anywhere on the page. Budget is optional and framed as a planning range, not a commitment. -->
         <form id="walkthrough-form" action="https://formsubmit.co/info@elkridgehomesco.com" method="POST" enctype="multipart/form-data" style="margin-top:10px">
           <input type="hidden" name="_subject" value="NEW WEBSITE LEAD — elkridgehomesco.com">
-          <input type="hidden" name="_next" value="https://elkridgehomesco.com/contact.html?sent=1">
+          <input type="hidden" name="_next" value="https://elkridgehomesco.com/walkthrough-prep.html?sent=1#prep-banner">
           <input type="hidden" name="_captcha" value="false">
           <!-- Instant client acknowledgment (2026-09-09): FormSubmit auto-replies to the address in the
                email field the moment the POST lands. Sets the call-back clock, gives Ivan's direct number,
                and tells them what to have ready. Draft-only rule is untouched — this is the receipt, not the
                reply; Ivan still sends the real one per SOP-Ad-Lead-Response-2026-09-09. -->
-          <input type="hidden" name="_autoresponse" value="Thanks for reaching out to Elk Ridge Home. I have your note about your project, and it came straight to me. I am Ivan, the owner — I run every job we take, so you are dealing with me from here, not an answering service. What happens next: Monday through Friday, I reply by the end of the same business day - most of the time much sooner. Messages after hours or on weekends get a reply by 5pm Mountain the next business day. Two minutes of prep makes that first call worth having, so have three things handy — the property address, a rough idea of the scope, and roughly when you would want the work done. None of it has to be exact. If there is a second decision-maker on this project, reply with their name and best contact and I will keep you both in the loop from day one. Elk Ridge Home is owner-run and insured in Colorado — a certificate of insurance is available on request, and every sub on your house is insured and paid against a signed lien waiver. If you would rather not wait, call or text me directly at 970-393-6239. — Ivan | Elk Ridge Home LLC · 970-393-6239">
+          <input type="hidden" name="_autoresponse" value="Thanks for reaching out to Elk Ridge Home. I have your note about your project, and it came straight to me. I am Ivan, the owner — I run every job we take, so you are dealing with me from here, not an answering service. What happens next: Monday through Friday, I reply by the end of the same business day - most of the time much sooner. Messages after hours or on weekends get a reply by 5pm Mountain the next business day. Two minutes of prep makes that first call worth having, so have three things handy — the property address, a rough idea of the scope, and roughly when you would want the work done. None of it has to be exact. One thing gets you a firmer number sooner: a few quick questions about the project, with room for photos, at https://elkridgehomesco.com/walkthrough-prep.html - about three minutes. If there is a second decision-maker on this project, reply with their name and best contact and I will keep you both in the loop from day one. Elk Ridge Home is owner-run and insured in Colorado — a certificate of insurance is available on request, and every sub on your house is insured and paid against a signed lien waiver. If you would rather not wait, call or text me directly at 970-393-6239. — Ivan | Elk Ridge Home LLC · 970-393-6239">
           <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
           <!-- Attribution passthrough: script.js fills these on load from the URL query string, then from
                localStorage ('erh_attrib') so a click that landed on another page still carries through to the inbox / ledger.
@@ -201,63 +201,77 @@
           <input type="hidden" id="gbraid" name="gbraid">
           <input type="hidden" id="landing" name="landing">
           <input type="hidden" id="ref" name="ref">
-          <div class="form-2">
-            <div class="fld"><label for="f-name">Name *</label><input id="f-name" name="name" type="text" required autocomplete="name" placeholder="First and last"></div>
-            <div class="fld"><label for="f-phone">Phone *</label><input id="f-phone" name="phone" type="tel" required autocomplete="tel" placeholder="Best number to reach you"></div>
+          <!-- GUIDED REQUEST (2026-12-03): four short steps, one decision per screen, contact details last. Field names and option values are
+               unchanged (project-type, service-area, timeline, name, phone, email, how-heard, message), so the lead pipe in
+               script.js, the backup Apps Script and the ledger read it exactly as before. Address, photos, local-or-remote and
+               best-time moved to walkthrough-prep.html, where the visitor lands after sending (_next). Steps are driven by
+               intake.js; without JS all four show at once and the form still posts. -->
+          <p class="intake-count" id="req-count" aria-live="polite">Step 1 of 4</p>
+          <div class="intake-progress" aria-hidden="true"><i id="req-bar" style="width:25%"></i></div>
+          <div class="istep on" data-step="1">
+            <fieldset>
+              <legend>What are you planning?</legend>
+              <p class="ihint">Tap the closest fit. You can explain more later.</p>
+              <div class="iopts two">
+                <label class="iopt"><input type="radio" name="project-type" value="Custom Build / New Home" data-slug="new-home" required>New home</label>
+                <label class="iopt"><input type="radio" name="project-type" value="Major Remodel / Addition" data-slug="addition-remodel" required>Addition or major remodel</label>
+                <label class="iopt"><input type="radio" name="project-type" value="Whole-Home Interior" data-slug="whole-home" required>Whole-home interior</label>
+                <label class="iopt"><input type="radio" name="project-type" value="Kitchen" data-slug="kitchen" required>Kitchen</label>
+                <label class="iopt"><input type="radio" name="project-type" value="Bathroom" data-slug="bathroom" required>Bathroom</label>
+                <label class="iopt"><input type="radio" name="project-type" value="Basement" data-slug="basement" required>Basement</label>
+                <label class="iopt"><input type="radio" name="project-type" value="Deck" data-slug="deck" required>Deck</label>
+                <label class="iopt"><input type="radio" name="project-type" value="Siding" data-slug="siding" required>Siding</label>
+                <label class="iopt"><input type="radio" name="project-type" value="Windows &amp; Doors" data-slug="windows-doors" required>Windows and doors</label>
+                <label class="iopt"><input type="radio" name="project-type" value="Weatherproofing" data-slug="weatherproofing" required>Weather&shy;proofing</label>
+                <label class="iopt"><input type="radio" name="project-type" value="Roofing" data-slug="roofing" required>Roofing</label>
+                <label class="iopt"><input type="radio" name="project-type" value="Cleaning (Elk Ridge Cleaning)" data-slug="cleaning" required>Cleaning</label>
+                <label class="iopt"><input type="radio" name="project-type" value="Something else" data-slug="other" required>Something else</label>
+              </div>
+            </fieldset>
           </div>
-          <div class="form-2">
-            <div class="fld"><label for="f-email">Email *</label><input id="f-email" name="email" type="email" required autocomplete="email" placeholder="you@email.com"></div>
-            <div class="fld"><label for="f-type">Type of project *</label><select id="f-type" name="project-type" required>
-              <option value="" selected disabled>Choose one</option>
-              <option>Custom Build / New Home</option>
-              <option>Major Remodel / Addition</option>
-              <option>Kitchen</option>
-              <option>Bathroom</option>
-              <option>Basement</option>
-              <option>Whole-Home Interior</option>
-              <option>Deck</option>
-              <option>Siding</option>
-              <option>Roofing</option>
-              <option>Windows &amp; Doors</option>
-              <option>Weatherproofing</option>
-              <option>Cleaning (Elk Ridge Cleaning)</option><option>Something else</option>
-            </select></div>
+          <div class="istep" data-step="2">
+            <fieldset>
+              <legend>Where is the project?</legend>
+              <div class="iopts one">
+                <label class="iopt"><input type="radio" name="service-area" value="Steamboat Springs">Steamboat Springs</label>
+                <label class="iopt"><input type="radio" name="service-area" value="Elsewhere in the Yampa Valley (Hayden, Oak Creek, Stagecoach, Clark)">Hayden, Oak Creek, Stagecoach or Clark</label>
+                <label class="iopt"><input type="radio" name="service-area" value="Routt County — not sure of the town">Routt County, not sure of the town</label>
+                <label class="iopt"><input type="radio" name="service-area" value="Outside Routt County / the Yampa Valley">Outside Routt County</label>
+              </div>
+            </fieldset>
+            <div class="inav"><button type="button" class="btn btn-primary" data-next>Next</button><button type="button" class="ilink" data-back>Back</button></div>
           </div>
-          <div class="fld"><label for="f-message">A couple of lines about the project</label><textarea id="f-message" name="message" placeholder="A few sentences about what you're planning — what's working, what isn't, and what you'd love it to be."></textarea></div>
-          <div class="fld"><label for="f-photos">Add photos of the space (optional)</label><input id="f-photos" name="photos" type="file" accept="image/*" multiple><span class="form-note">Even a few phone pictures let us scope it faster and show up to the walkthrough already prepared. Up to 10 MB in total.</span></div>
-
-          <div class="eyebrow" style="margin:18px 0 4px">Optional — helps us prepare</div>
-          <div class="fld"><label for="f-address">Project address (street / city)</label><input id="f-address" name="address" type="text" autocomplete="street-address" placeholder="Street and town, or just the neighborhood"><span class="form-note">Helps us confirm we serve your area and plan the walkthrough.</span></div>
-          <div class="form-2">
-            <div class="fld"><label for="f-local">Are you local or remote?</label><select id="f-local" name="local-or-remote">
-              <option value="" selected disabled>Choose one</option>
-              <option>Local</option>
-              <option>Second-home or out-of-town</option>
-            </select><span class="form-note">Remote owners start by phone and photos — easy either way.</span></div>
-            <div class="fld"><label for="f-timeline">Timeline</label><select id="f-timeline" name="timeline">
-              <option value="" selected disabled>Choose one</option>
-              <option>ASAP</option>
-              <option>1–3 months</option>
-              <option>3–6 months</option>
-              <option>6–12 months</option>
-              <option>Just planning</option>
-            </select><span class="form-note">Wherever you are is fine — even "just planning" is a good time to start.</span></div>
+          <div class="istep" data-step="3">
+            <fieldset>
+              <legend>When would you like to start?</legend>
+              <div class="iopts one">
+                <label class="iopt"><input type="radio" name="timeline" value="ASAP">As soon as possible</label>
+                <label class="iopt"><input type="radio" name="timeline" value="1–3 months">In 1 to 3 months</label>
+                <label class="iopt"><input type="radio" name="timeline" value="3–6 months">In 3 to 6 months</label>
+                <label class="iopt"><input type="radio" name="timeline" value="6–12 months">In 6 to 12 months</label>
+                <label class="iopt"><input type="radio" name="timeline" value="Just planning">Just planning for now</label>
+              </div>
+            </fieldset>
+            <div class="inav"><button type="button" class="btn btn-primary" data-next>Next</button><button type="button" class="ilink" data-back>Back</button></div>
           </div>
-          <div class="form-2">
-            <div class="fld"><label for="f-besttime">Best time to contact</label><input id="f-besttime" name="best-time" type="text" placeholder="e.g., weekday mornings, after 5pm, anytime"></div>
-            <div class="fld"><label for="f-hear">How did you hear about us?</label><input id="f-hear" name="how-heard" type="text" placeholder="Referral, Google, ChatGPT or another AI, drove past a job, etc."></div>
+          <div class="istep" data-step="4">
+            <fieldset>
+              <legend>Where should we reach you?</legend>
+              <p class="ihint">We call the same business day. No spam, ever.</p>
+              <div class="fld"><label for="f-name">Name *</label><input id="f-name" name="name" type="text" required autocomplete="name" placeholder="First and last"></div>
+              <div class="form-2">
+                <div class="fld"><label for="f-phone">Phone *</label><input id="f-phone" name="phone" type="tel" inputmode="tel" required autocomplete="tel" placeholder="Best number to reach you"></div>
+                <div class="fld"><label for="f-email">Email *</label><input id="f-email" name="email" type="email" inputmode="email" required autocomplete="email" placeholder="you@email.com"></div>
+              </div>
+              <div class="fld"><label for="f-hear">How did you hear about us? (optional)</label><input id="f-hear" name="how-heard" type="text" placeholder="Referral, Google, an AI assistant"></div>
+              <div class="fld"><label for="f-message">Anything we should know? (optional)</label><textarea id="f-message" name="message" style="min-height:76px" placeholder="A sentence or two is plenty. The next page takes the details."></textarea></div>
+            </fieldset>
+            <button class="btn btn-primary" type="submit" style="width:100%;margin-top:8px">Let's see if we're the right builder for your project</button>
+            <p style="margin:6px 0 0"><button type="button" class="ilink" data-back>Back</button></p>
+            <p class="form-note" id="form-note" aria-live="polite" role="status">After you send this, the next page asks a few optional questions about the space and takes photos, so we arrive prepared. Prefer to talk it through? Call or text 970-393-6239.</p>
+            <p class="form-note">Your information stays with us — we never share or sell it, and you won't get spammed. Just a same-day reply from the owner.</p>
+            <p class="form-note">If the form doesn't send, email <a href="mailto:info@elkridgehomesco.com" data-evt="email">info@elkridgehomesco.com</a> or call or text <a href="tel:+19703936239" data-evt="call">970-393-6239</a>.</p>
           </div>
-          <div class="fld"><label for="f-area">Where's the project?</label><select id="f-area" name="service-area">
-            <option value="" selected disabled>Choose one</option>
-            <option>Steamboat Springs</option>
-            <option>Elsewhere in the Yampa Valley (Hayden, Oak Creek, Stagecoach, Clark)</option>
-            <option>Routt County — not sure of the town</option>
-            <option>Outside Routt County / the Yampa Valley</option>
-          </select><span class="form-note">We focus on Steamboat Springs and the Yampa Valley, so this helps us confirm we're the right fit before your walkthrough.</span></div>
-          <button class="btn btn-primary" type="submit" style="width:100%;margin-top:8px">Let's see if we're the right builder for your project</button>
-          <p class="form-note" id="form-note" aria-live="polite" role="status">Photos help — even a few phone pictures let us scope the space faster and arrive at your walkthrough already prepared. Prefer to talk it through? Call or text 970-393-6239.</p>
-          <p class="form-note">Your information stays with us — we never share or sell it, and you won't get spammed. Just a same-day reply from the owner.</p>
-          <p class="form-note">If the form doesn't send, email <a href="mailto:info@elkridgehomesco.com" data-evt="email">info@elkridgehomesco.com</a> or call or text <a href="tel:+19703936239" data-evt="call">970-393-6239</a>.</p>
         </form>
       </div>
     </div>
@@ -368,6 +382,7 @@
   <a href="mailto:info@elkridgehomesco.com" data-evt="email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>Email</a>
 </nav>
 
+<script src="intake.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
