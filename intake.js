@@ -488,12 +488,16 @@
   }
   function answerText(){ return answerPairs().map(function(p){ return p[0] + ': ' + p[1]; }).join('\n'); }
   /* The same answers as data. The vault turns this one field into the lead record the estimate is built from
-     (.claude/tools/leads/prep_to_lead.py), so it carries everything that tool needs: what was answered, in order
-     (pairs), what was shown and left blank (open), and who sent it. */
+     (elk-ridge-intake/intake/webprep.py), so it carries everything that tool needs: what was answered, in the order
+     asked, as [id, label, answer] (pairs), what was shown and left blank as [id, label] (open), and who sent it. */
   function prepJson(){
-    var open = [];
-    flow.forEach(function(q, k){ if (q.kind !== 'pick' && live(k) && A[q.id] == null) open.push([q.id, q.short]); });
-    return JSON.stringify({v: 2, type: slug, label: typeLabel(), answers: A, pairs: answerPairs(), open: open,
+    var open = [], pairs = [];
+    flow.forEach(function(q, k){
+      if (q.kind === 'pick' || !live(k)) return;
+      if (A[q.id] == null) open.push([q.id, q.short]);
+      else pairs.push([q.id, q.short, A[q.id].join ? A[q.id].join(', ') : String(A[q.id])]);
+    });
+    return JSON.stringify({v: 2, type: slug, label: typeLabel(), answers: A, pairs: pairs, open: open,
       contact: {name: fName ? fName.value.trim() : '', phone: fPhone ? fPhone.value.trim() : '', email: fEmail ? fEmail.value.trim() : ''},
       notes: fNotes ? fNotes.value.trim() : '',
       photos: canSwap ? ready.length : ((photos && photos.files && photos.files.length) || 0)});
