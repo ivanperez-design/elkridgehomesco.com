@@ -34,8 +34,14 @@ Both pipes a lead already uses (see `script.js`):
 - **Photos travel through FormSubmit only.** They are shrunk to 1600 px in the browser (FormSubmit takes 10 MB of files
   in all), sent one file per field (`photo_1`, `photo_2` …) into a hidden frame, so the visitor never leaves the page.
   If FormSubmit does not accept them, the visitor is told to text the photos; the answers are already in by then.
-- Each email also carries `prep_json`: `{v:1, type, answers}` keyed by the question ids in `intake.js`. The bathroom ids
-  match `elk-ridge-intake/question-sets/bathroom.yaml` in the vault.
+- Each email also carries `prep_json` (v2): `{v, type, label, answers, pairs, open, contact, notes, photos}`.
+  `answers` is keyed by the question ids in `intake.js` (the bathroom ids match
+  `elk-ridge-intake/question-sets/bathroom.yaml` in the vault), `pairs` is what was answered in the order asked,
+  `open` is what was shown and left blank, `photos` is how many the visitor attached (not proof they arrived).
+- **From answers to a lead record.** In the vault, `.claude/tools/leads/prep_to_lead.py` reads that one field and
+  writes the lead record the estimating commands already read (`01 - Sales Revenue Engine/Lead Intake/{job_id}.md`),
+  with the client's answers, the flags they raise, and a checklist of what is still open for the walkthrough. It needs
+  nothing else from this site, so the questions can change here without touching the vault.
 
 ## After the first deploy — once
 

@@ -155,7 +155,7 @@
     {id:'remodel_size', short:'Square feet involved', kind:'text', im:'numeric', q:'About how many square feet are being remodeled or added?', ph:'For example 1200', hint:'A rough number is plenty. We measure on site.'}
   ];
   var OTHER = [
-    {id:'other_describe', short:'Project description', kind:'area', q:'Tell us what you have in mind.', hint:'A few sentences is plenty.'},
+    {id:'other_describe', short:'Project description', kind:'area', q:'Tell us what you have in mind.', hint:'A few sentences is plenty. On a phone, the microphone on your keyboard lets you say it instead of typing.'},
     {id:'other_size', short:'Known sizes', kind:'text', q:'Any rough sizes you already know?', ph:'Square feet, length, number of rooms', hint:'Skip it if you do not have them.'}
   ];
   var SETS = {
@@ -265,8 +265,12 @@
     'bathroom':'The whole room, the shower or tub, and under the sink. If you can, one of the electrical panel with its door open.',
     'basement':'Each wall, the ceiling, and any spot that has been damp.',
     'deck':'The whole deck, the underside, and where it meets the house.',
-    'siding':'One photo of each side of the house, plus any damage up close.',
-    'windows-doors':'Each window or door from the inside and the outside.',
+    'siding':'One photo of each side of the house, from far enough back to show the whole wall and the roofline. Then any damage up close.',
+    'windows-doors':'Each window or door from the inside and the outside, plus one of each side of the house so we can count them.',
+    'weatherproofing':'The spots where you see the problem, inside and outside, plus the whole side of the house they are on.',
+    'roofing':'Each side of the roof from the ground, from far enough back to show the whole slope. Then any stains or damage, inside or out.',
+    'addition-remodel':'Each room involved from its doorway, and the outside of the house where anything is being added.',
+    'whole-home':'Each room involved from its doorway, and the outside of the house where anything is being added.',
     'new-home':'The lot from the road, and any plans or sketches you have.'
   };
   var PICK = {id:'_type', kind:'pick', q:'What are you planning?', hint:'Tap the closest fit.'};
@@ -483,11 +487,22 @@
     return out;
   }
   function answerText(){ return answerPairs().map(function(p){ return p[0] + ': ' + p[1]; }).join('\n'); }
+  /* The same answers as data. The vault turns this one field into the lead record the estimate is built from
+     (.claude/tools/leads/prep_to_lead.py), so it carries everything that tool needs: what was answered, in order
+     (pairs), what was shown and left blank (open), and who sent it. */
+  function prepJson(){
+    var open = [];
+    flow.forEach(function(q, k){ if (q.kind !== 'pick' && live(k) && A[q.id] == null) open.push([q.id, q.short]); });
+    return JSON.stringify({v: 2, type: slug, label: typeLabel(), answers: A, pairs: answerPairs(), open: open,
+      contact: {name: fName ? fName.value.trim() : '', phone: fPhone ? fPhone.value.trim() : '', email: fEmail ? fEmail.value.trim() : ''},
+      notes: fNotes ? fNotes.value.trim() : '',
+      photos: canSwap ? ready.length : ((photos && photos.files && photos.files.length) || 0)});
+  }
   function fill(){
     hidden.innerHTML = '';
     var add = function(n, v){ var h = el('input', {type:'hidden', name:n}); h.value = v; hidden.appendChild(h); };
     answerPairs().forEach(function(p){ add(p[0], p[1]); });
-    add('prep_json', JSON.stringify({v: 1, type: slug, answers: A}));
+    add('prep_json', prepJson());
     if (photos && canSwap) {
       photos.removeAttribute('name');
       ready.forEach(function(f, i){
@@ -565,7 +580,7 @@
     if (fEmail && fEmail.value) bk.append('email', fEmail.value);
     bk.append('project-type', 'WALKTHROUGH PREP - ' + typeLabel());
     bk.append('message', answerText() + (fNotes && fNotes.value.trim() ? '\nNotes: ' + fNotes.value.trim() : ''));
-    bk.append('prep_json', JSON.stringify({v: 1, type: slug, answers: A}));
+    bk.append('prep_json', prepJson());
     bk.append('landing_url', location.href.split('?')[0]);
     var ended = false, backupOK = false, noop = function(){};
     function good(note){ if (ended) return; ended = true; track('erh_prep_sent', {project_type: slug}); showDone(note); }

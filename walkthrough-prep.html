@@ -95,7 +95,7 @@
           <div class="fld"><label for="prep-phone">Phone *</label><input id="prep-phone" name="phone" type="tel" inputmode="tel" required autocomplete="tel" placeholder="Best number to reach you"></div>
         </div>
         <input type="hidden" id="prep-email" name="email">
-        <div class="fld"><label for="prep-notes">Anything else we should know? (optional)</label><textarea id="prep-notes" name="notes" placeholder="Access, timing, what matters most to you"></textarea></div>
+        <div class="fld"><label for="prep-notes">Anything else we should know? (optional)</label><textarea id="prep-notes" name="notes" placeholder="Access, timing, what matters most to you" aria-describedby="prep-notes-hint"></textarea><p class="ihint" id="prep-notes-hint">On a phone, the microphone on your keyboard lets you say it instead of typing.</p></div>
       </fieldset>
       <button class="btn btn-primary" id="prep-send" type="submit" style="width:100%">Send my answers</button>
       <p class="ifail" id="prep-fail" role="alert" hidden>That did not send. Check your connection and try again, or call or text <a href="tel:+19703936239" data-evt="call">970-393-6239</a>.</p>
