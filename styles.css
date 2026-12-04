@@ -292,6 +292,7 @@ textarea.itext{min-height:120px}
 .ilink{background:none;border:0;padding:10px 4px;font-family:var(--body);font-size:14.5px;color:var(--forest);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}
 .ibox{padding:20px 22px;border:1px solid rgba(45,74,62,.25);border-left:4px solid var(--forest);border-radius:4px;background:#fff;margin:0 0 26px}
 .ibox p{margin:0 0 8px;font-size:15.5px;line-height:1.5}.ibox p:last-child{margin:0}
+#prep-plan{margin:14px 0 12px;padding:14px 0 2px;border-top:1px solid rgba(45,74,62,.2);border-bottom:1px solid rgba(45,74,62,.2)}#prep-plan p{margin:0 0 6px}#prep-plan ul{margin:0 0 12px;padding-left:20px}#prep-plan li{font-size:15.5px;line-height:1.5;margin:0 0 5px}
 #prep-banner{display:none}#prep-banner:target{display:block}
 .ifiles{font-size:14px;color:var(--forest);font-weight:600;margin-top:10px;min-height:20px}
 .ifail{font-size:14.5px;line-height:1.45;color:#8A2C1D;font-weight:600;margin:12px 0 0}

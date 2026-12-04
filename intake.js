@@ -234,31 +234,28 @@
       {id:'clean_date', short:'Date needed', kind:'text', q:'When do you need it?', ph:'A date or a week'}
     ]
   };
-  /* Asked of every project, after its own questions. Taps first, typing last. */
-  var HOME = [
-    {id:'home_age', short:'Year built', kind:'one', q:'About when was the home built?', opts:['Before 1980','1980 to 1999','2000 or later',NS], skip:['new-home','cleaning'],
-     hint:'A best guess is fine. We test homes from before 1980 for asbestos and lead before any demolition.'},
-    {id:'occupancy', short:'Who is in the home', kind:'one', q:'Who is in the home during the work?', opts:['We live there','Second home, sometimes there','Rental with guests','It is empty'], skip:['new-home','cleaning']},
-    {id:'hoa', short:'HOA or design review', kind:'one', q:'Is there an HOA or a design review board?', opts:['Yes','No',NS], skip:['cleaning']}
-  ];
-  var WRAP = [
+  /* Asked of every project, after its own questions. In the order the estimate needs them, because people drop off
+     as they go: where it is, who decides, the number, the finish, then the house and the logistics. */
+  var COMMON_Q = [
+    {id:'address', short:'Project address', kind:'text', q:'What is the project address?', ac:'street-address', ph:'Street and town',
+     hint:'So we can look up the property before we come out: year built, permit history, snow load and wildfire zone.'},
+    {id:'decision_makers', short:'Others deciding', kind:'text', q:'Who else is part of the decision?', ph:'Name and best phone or email', skip:['cleaning'],
+     hint:'Plan for them to join the walkthrough. It saves everyone a second trip.'},
+    {id:'budget_set', short:'Budget', kind:'one', q:'Have you set a budget?', opts:['Yes, a firm number','Yes, a rough range','Not yet','I would rather talk it through'], skip:['cleaning'],
+     hint:'It lets us fit the scope to your number instead of guessing.'},
+    {id:'budget_range', short:'Budget range', kind:'text', q:'What number or range are you working with?', ph:'Type a number or a range', hint:'Optional. It stays between us.', skip:['cleaning'],
+     when:function(a){ return a.budget_set === 'Yes, a firm number' || a.budget_set === 'Yes, a rough range'; }},
     {id:'finish_level', short:'Finish level', kind:'one', q:'What finish level fits you?', opts:['Simple and solid','Mid-range','High-end custom',NS],
      only:['kitchen','bathroom','basement','whole-home','addition-remodel','new-home'], hint:'This sets the allowances for materials and fixtures.'},
     {id:'plans', short:'Plans or drawings', kind:'one', q:'Do you have plans or drawings?', opts:['Architect or designer drawings','A sketch or inspiration photos','Nothing yet'],
      only:['addition-remodel','whole-home','basement','deck']},
-    {id:'budget_set', short:'Budget', kind:'one', q:'Have you set a budget?', opts:['Yes, a firm number','Yes, a rough range','Not yet','I would rather talk it through'], skip:['cleaning'],
-     hint:'It lets us fit the scope to your number instead of guessing.'},
-    {id:'budget_range', short:'Budget range', kind:'text', q:'What number or range are you working with?', ph:'Type a number or a range', hint:'Optional. It stays between us.', skip:['cleaning'],
-     when:function(a){ return a.budget_set === 'Yes, a firm number' || a.budget_set === 'Yes, a rough range'; }}
-  ];
-  var VISIT = [
-    {id:'address', short:'Project address', kind:'text', q:'What is the project address?', ac:'street-address', ph:'Street and town',
-     hint:'It lets us check snow load, wildfire zone and any HOA rules before we come out.'},
+    {id:'home_age', short:'Year built', kind:'one', q:'About when was the home built?', opts:['Before 1980','1980 to 1999','2000 or later',NS], skip:['new-home','cleaning'],
+     hint:'A best guess is fine. We test homes from before 1980 for asbestos and lead before any demolition.'},
+    {id:'hoa', short:'HOA or design review', kind:'one', q:'Is there an HOA or a design review board?', opts:['Yes','No',NS], skip:['cleaning']},
+    {id:'occupancy', short:'Who is in the home', kind:'one', q:'Who is in the home during the work?', opts:['We live there','Second home, sometimes there','Rental with guests','It is empty'], skip:['new-home','cleaning']},
     {id:'walkthrough_mode', short:'Walkthrough', kind:'one', q:'Can you be there for the walkthrough?', opts:['Yes, in person','No, I am out of town','Someone else will let you in'], skip:['cleaning'],
      hint:'If you are out of town we do it by photo and video.'},
-    {id:'best_time', short:'Best time to call', kind:'one', q:'When is the best time to call you?', opts:['Morning','Midday','Late afternoon','Anytime']},
-    {id:'decision_makers', short:'Others deciding', kind:'text', q:'Who else is part of the decision?', ph:'Name and best phone or email', skip:['cleaning'],
-     hint:'We like everyone at the walkthrough so nothing gets relayed second-hand.'}
+    {id:'best_time', short:'Best time to call', kind:'one', q:'When is the best time to call you?', opts:['Morning','Midday','Late afternoon','Anytime']}
   ];
   var PHOTO_TIP = {
     'kitchen':'Wide shots from each corner. If you can, one of the electrical panel with its door open.',
@@ -296,7 +293,7 @@
   function build(){
     flow = [];
     if (!slug) { flow.push(PICK); return; }
-    (SETS[slug] || OTHER).concat(HOME, WRAP, VISIT).forEach(function(q){
+    (SETS[slug] || OTHER).concat(COMMON_Q).forEach(function(q){
       if (q.skip && q.skip.indexOf(slug) > -1) return;
       if (q.only && q.only.indexOf(slug) < 0) return;
       flow.push(q);
@@ -314,10 +311,15 @@
   }
   function setAns(q, v){ if (v === '' || v == null || (v.join && !v.length)) delete A[q.id]; else A[q.id] = v; save(); syncNext(); }
   /* Typed and pick-several screens: one button, reading Skip until there is something to keep. */
+  var addBtn = document.querySelector('label[for="prep-file"]');
   function syncNext(){
     if (!bNext) return;
-    var has = idx < flow.length ? A[flow[idx].id] != null : (idx === flow.length && (photoBusy || hasPhotos()));
+    var onPhotos = idx === flow.length;
+    var has = idx < flow.length ? A[flow[idx].id] != null : (onPhotos && (photoBusy || hasPhotos()));
     bNext.textContent = has ? 'Next' : 'Skip';
+    /* The solid button is the one we hope gets pressed: Next once there is an answer, Add photos until there is a photo. */
+    bNext.className = 'btn ' + (has ? 'btn-primary' : 'btn-ghost');
+    if (addBtn) addBtn.className = 'btn ifile-btn ' + (onPhotos && has ? 'btn-ghost' : 'btn-primary');
   }
   function typeLabel(){ return slug && TYPE_BY[slug] ? TYPE_BY[slug].label : 'Not chosen'; }
 
@@ -499,7 +501,7 @@
     });
     return JSON.stringify({v: 2, type: slug, label: typeLabel(), answers: A, pairs: pairs, open: open,
       contact: {name: fName ? fName.value.trim() : '', phone: fPhone ? fPhone.value.trim() : '', email: fEmail ? fEmail.value.trim() : ''},
-      notes: fNotes ? fNotes.value.trim() : '',
+      notes: fNotes ? fNotes.value.trim() : '', plan: planFor(),
       photos: canSwap ? ready.length : ((photos && photos.files && photos.files.length) || 0)});
   }
   function fill(){
@@ -525,7 +527,40 @@
     var who = fName && fName.value.trim() ? ' - ' + fName.value.trim() : '';
     a.setAttribute('href', SMS + '?&body=' + encodeURIComponent('Photos for my ' + (slug && slug !== 'other' ? typeLabel().toLowerCase() + ' ' : '') + 'project' + who));
   }
+  /* The walkthrough plan: what the visitor gets back for answering. Each line restates something they told us and names
+     what we will look at because of it. Things we already do on every walkthrough. Never a price, never a scope promise. */
+  function planFor(){
+    var a = A, c = [], r = [], has = function(id, v){ return !!(a[id] && a[id].indexOf && a[id].indexOf(v) > -1); };
+    if (a.home_age === 'Before 1980') c.push('Your home was built before 1980, so we test for asbestos and lead before any demolition.');
+    if (a.toilet_moving === 'Moving') c.push('The toilet is moving, so we look at the drain lines under the floor.');
+    if (a.exhaust_fan === 'No fan' || a.exhaust_fan === 'Yes, not sure where it vents') c.push('We check where the bathroom fan vents, or where a new one can go.');
+    if (a.moisture === 'Damp now and then' || a.moisture === 'Known water problems') c.push('You mentioned moisture, so we find where the water comes from before anything gets finished.');
+    if (a.egress === 'No' || a.egress === NS) c.push('We look at the windows and exits for any bedroom you want downstairs.');
+    if (a.ceiling_height === 'Under 7 feet') c.push('We measure the ceiling height, because it decides what the space can become.');
+    if (a.structural === 'Moving interior walls' || a.structural === 'Adding on or going up') c.push('Walls are changing, so we look at what carries the house before anything is drawn.');
+    if (a.deck_height === 'About one story up' || a.deck_height === 'Second story or higher') c.push('The deck sits high, so we look closely at the posts, the footings and how it attaches to the house.');
+    if (has('deck_extras', 'Hot tub on the deck')) c.push('A hot tub is heavy, so we check what the deck needs to carry it.');
+    if (has('siding_also', 'Known rot to fix') || has('window_issues', 'Rot around the frames')) c.push('You mentioned rot, so we probe around it to see how far it goes.');
+    if (has('weather_problem', 'Leaks') || has('weather_problem', 'Ice dams')) c.push('We trace the leak or ice dam back to where it starts.');
+    if (a.opening_change === 'Changing sizes or adding openings') c.push('Openings are changing size, so we look at the framing around them.');
+    if (a.occupancy === 'We live there') c.push('You will be living there during the work, so we talk through dust, noise and what stays usable.');
+    else if (a.occupancy === 'Rental with guests') c.push('The home is rented, so we talk through your booking calendar.');
+    if (a.walkthrough_mode === 'No, I am out of town') c.push('You are away, so we walk the space with you by photo and video.');
+    if (!a.address) r.push('Your street address, so we can look up the property before we come out.');
+    if (slug !== 'cleaning' && !a.decision_makers) r.push('Anyone else who helps decide. Plan for them to join.');
+    if (a.hoa === 'Yes') r.push('Your HOA or design review rules, if you have a copy.');
+    if (!hasPhotos()) r.push('A few photos. You can text them to 970-393-6239.');
+    if (slug && slug !== 'cleaning') r.push('Any plans, sketches or pictures of what you like.');
+    return {checks: c.slice(0, 5), ready: r.slice(0, 4)};
+  }
+  function listInto(id, items){
+    var ul = document.getElementById(id); if (!ul) return;
+    ul.innerHTML = ''; items.forEach(function(t){ ul.appendChild(el('li', null, t)); });
+    ul.parentNode.hidden = !items.length;
+  }
   function showDone(note){
+    var pl = planFor(), planBox = document.getElementById('prep-plan');
+    if (planBox && (pl.checks.length || pl.ready.length)) { listInto('prep-plan-checks', pl.checks); listInto('prep-plan-ready', pl.ready); planBox.hidden = false; }
     prep.style.display = 'none'; if (banner) banner.style.display = 'none'; if (intro) intro.style.display = 'none';
     var lost = document.getElementById('prep-done-lost'), more = document.getElementById('prep-done-more');
     if (lost) lost.hidden = note !== 'photos';

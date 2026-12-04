@@ -34,11 +34,23 @@ Both pipes a lead already uses (see `script.js`):
 - **Photos travel through FormSubmit only.** They are shrunk to 1600 px in the browser (FormSubmit takes 10 MB of files
   in all), sent one file per field (`photo_1`, `photo_2` …) into a hidden frame, so the visitor never leaves the page.
   If FormSubmit does not accept them, the visitor is told to text the photos; the answers are already in by then.
-- Each email also carries `prep_json` (v2): `{v, type, label, answers, pairs, open, contact, notes, photos}`.
+- Each email also carries `prep_json` (v2): `{v, type, label, answers, pairs, open, contact, notes, plan, photos}`.
+  `plan` is the walkthrough plan the visitor was shown (see below), so you know what the site told them.
   `answers` is keyed by the question ids in `intake.js` (the bathroom ids match
   `elk-ridge-intake/question-sets/bathroom.yaml` in the vault), `pairs` is what was answered in the order asked as
   `[id, label, answer]`, `open` is what was shown and left blank as `[id, label]`, `photos` is how many the visitor
   attached (not proof they arrived).
+- **Order of the shared questions.** After the job's own questions come the ones every project gets, in the order the
+  estimate needs them, because people drop off as they go: address, who else decides, budget, finish level, plans,
+  year built, HOA, who is in the home, walkthrough availability, best time to call. Photos and the send step stay last,
+  and "Send what I have" lands on the photo step, so every sender passes the photo ask once.
+- **The walkthrough plan.** The done screen gives something back for answering: up to five lines of what we will look
+  at first, each tied to an answer (built before 1980, toilet moving, fan venting, moisture, a high deck, rot, leaks,
+  walls moving, living in the home, out of town), and up to four things to have ready (address, the other
+  decision-maker, HOA rules, photos, plans). The rules are `planFor()` in `intake.js`. Each line states something we
+  already do on a walkthrough. None is a price or a scope promise. Edit or delete any line there.
+- **Button emphasis.** The solid button is the one we want pressed: "Next" once there is an answer, "Add photos" until
+  there is a photo. "Skip" is the outline button.
 - **From answers to a lead record.** In the vault, `elk-ridge-intake/intake/webprep.py` reads that one field and
   writes the lead record the estimating commands already read (`01 - Sales Revenue Engine/Lead Intake/{job_id}.md`),
   with the client's answers, the flags they raise, and a checklist of what is still open for the walkthrough. It needs
