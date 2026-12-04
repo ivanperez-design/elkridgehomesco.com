@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Walkthrough Prep — Elk Ridge Home</title>
+<meta name="description" content="A few quick questions about your project before the walkthrough, so Elk Ridge Home arrives prepared." />
+<!-- Utility page, reached after the request form, from the short link (prep.html) or from a text. Kept out of search and out of sitemap.xml. -->
+<meta name="robots" content="noindex,follow" />
+<meta name="theme-color" content="#2D4A3E" />
+<!-- Google tag (gtag.js) — GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QK8KM3LY16"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("js", new Date());
+  gtag("config", "G-QK8KM3LY16");
+</script>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/erh-favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/brand/erh-favicon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/brand/erh-favicon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Elk Ridge Home">
+<meta property="og:title" content="Walkthrough Prep — Elk Ridge Home">
+<meta property="og:description" content="A few quick questions about your project before the walkthrough. About three minutes.">
+<meta property="og:image" content="https://elkridgehomesco.com/assets/brand/erh-og-card.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="prep-page">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Focused page on purpose: logo, phone, the questions. No nav and no action bar, so nothing pulls the visitor away mid-form. -->
+<header class="prep-top">
+  <a href="index.html" aria-label="Elk Ridge Home — home"><img src="assets/brand/erh-logo-horizontal.png" alt="Elk Ridge Home" width="1100" height="614"></a>
+  <a class="call" href="tel:+19703936239" data-evt="call">970-393-6239</a>
+</header>
+
+<main id="main" class="prep-main">
+
+  <!-- Shown only when the visitor arrives from the request form. intake.js shows it for ?sent=1; without JavaScript the
+       #prep-banner fragment on the form's _next address shows it through :target. Same promise as the confirmation in script.js. -->
+  <div class="ibox" id="prep-banner" role="status">
+    <p><strong>Got it. Your request is in.</strong></p>
+    <p>Ivan, the owner, calls you the same business day, Monday through Friday. After hours or on a weekend, by 5pm Mountain the next business day.</p>
+    <p>While you wait, answer what you can. At the end you get your walkthrough plan: what we will look at first and what to have ready. Every question is optional.</p>
+  </div>
+
+  <div id="prep-intro">
+    <div class="eyebrow">Walkthrough prep</div>
+    <h1 class="prep-h1">A few quick questions <em>before we visit</em>.</h1>
+    <p class="ihint">About three minutes. Tap your answers and skip anything you are not sure about. At the end you get your walkthrough plan: what we will look at first and what to have ready. The more we know before we arrive, the more of your pricing we can settle at the walkthrough.</p>
+  </div>
+
+  <noscript><div class="ibox"><p>This page needs JavaScript to show the questions. Call or text <a href="tel:+19703936239">970-393-6239</a> and we will take the details by phone.</p></div></noscript>
+
+  <!-- Where the answers go (intake.js, at send time): the ERH-owned Apps Script (emails info@, logs to the leads sheet,
+       project-type "WALKTHROUGH PREP - <type>") AND FormSubmit, the same two pipes as a lead. Photos can only travel by a
+       normal multipart POST to FormSubmit; intake.js sends that last, into a hidden frame, so the visitor stays on this
+       page. FormSubmit takes 10 MB of files in all, so the photos are shrunk in the browser first and sent one per field
+       (photo_1, photo_2 …). In a browser too old for fetch the form posts the plain way and returns to ?done=1. -->
+  <form id="prep-form" action="https://formsubmit.co/info@elkridgehomesco.com" method="POST" enctype="multipart/form-data">
+    <input type="hidden" name="_subject" value="WALKTHROUGH PREP — elkridgehomesco.com">
+    <input type="hidden" name="_next" value="https://elkridgehomesco.com/walkthrough-prep.html?done=1">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_template" value="table">
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+    <p class="intake-count" id="prep-count" aria-live="polite"></p>
+    <div class="intake-progress" aria-hidden="true"><i id="prep-bar"></i></div>
+
+    <!-- intake.js draws one question at a time here -->
+    <div id="prep-stage"></div>
+
+    <div class="istep" id="prep-photos">
+      <fieldset>
+        <legend class="iq">Add a few photos.</legend>
+        <p class="ihint" id="prep-tip">A few phone pictures of the space are plenty.</p>
+        <!-- The file input is visually hidden and its label is the button: one big, obvious tap target. -->
+        <input class="ifile" id="prep-file" name="photos" type="file" accept="image/*" multiple>
+        <label class="btn btn-ghost ifile-btn" for="prep-file">Add photos</label>
+        <p class="ifiles" id="prep-files" aria-live="polite"></p>
+        <p class="ihint" style="margin:14px 0 0">Easier by text? <a id="prep-text" href="sms:+19703936239" data-evt="text">Text them to 970-393-6239</a>. Videos are welcome there too.</p>
+      </fieldset>
+    </div>
+
+    <div class="istep" id="prep-contact">
+      <fieldset>
+        <legend class="iq">Last step. Who is this from?</legend>
+        <p class="ihint">So we can match your answers to your request.</p>
+        <div class="form-2">
+          <div class="fld"><label for="prep-name">Name *</label><input id="prep-name" name="name" type="text" required autocomplete="name" placeholder="First and last"></div>
+          <div class="fld"><label for="prep-phone">Phone *</label><input id="prep-phone" name="phone" type="tel" inputmode="tel" required autocomplete="tel" placeholder="Best number to reach you"></div>
+        </div>
+        <input type="hidden" id="prep-email" name="email">
+        <div class="fld"><label for="prep-notes">Anything else we should know? (optional)</label><textarea id="prep-notes" name="notes" placeholder="Access, timing, what matters most to you" aria-describedby="prep-notes-hint"></textarea><p class="ihint" id="prep-notes-hint">On a phone, the microphone on your keyboard lets you say it instead of typing.</p></div>
+      </fieldset>
+      <button class="btn btn-primary" id="prep-send" type="submit" style="width:100%">Send my answers</button>
+      <p class="ifail" id="prep-fail" role="alert" hidden>That did not send. Check your connection and try again, or call or text <a href="tel:+19703936239" data-evt="call">970-393-6239</a>.</p>
+      <p style="margin:6px 0 0"><button type="button" class="ilink" id="prep-cback">Back</button></p>
+      <p class="form-note">Your answers go only to Elk Ridge Home. We never share or sell them.</p>
+    </div>
+
+    <div class="inav" id="prep-nav">
+      <button type="button" class="btn btn-primary" id="prep-next">Next</button>
+      <button type="button" class="ilink" id="prep-skip">Skip this one</button>
+      <button type="button" class="ilink" id="prep-back">Back</button>
+      <button type="button" class="ilink" id="prep-jump">Send what I have</button>
+    </div>
+
+    <div id="prep-hidden"></div>
+  </form>
+
+  <div class="ibox" id="prep-done" role="status" hidden>
+    <p><strong>Thank you. That is what we need.</strong></p>
+    <p>We go through your answers before the walkthrough, so more of your pricing can be settled while we are there.</p>
+    <div id="prep-plan" hidden>
+      <p><strong>Your walkthrough plan</strong></p>
+      <div><p>From your answers, here is what we will look at first:</p><ul id="prep-plan-checks"></ul></div>
+      <div><p>Good to have ready:</p><ul id="prep-plan-ready"></ul></div>
+    </div>
+    <p id="prep-done-lost" hidden><strong>One thing:</strong> your photos did not come through. Please <a id="prep-done-text2" href="sms:+19703936239" data-evt="text">text them to 970-393-6239</a>.</p>
+    <p id="prep-done-more">More photos or a quick video? <a id="prep-done-text" href="sms:+19703936239" data-evt="text">Text them to 970-393-6239</a>, or <a href="tel:+19703936239" data-evt="call">call</a>.</p>
+    <!-- BOOKING: when a walkthrough booking page exists, add it here:
+         <p><a class="btn btn-primary" href="BOOKING-URL">Pick a walkthrough time</a></p> -->
+  </div>
+
+</main>
+
+<p class="prep-foot">© 2026 Elk Ridge Home LLC · Steamboat Springs, CO · Owner-run · <a href="index.html">elkridgehomesco.com</a></p>
+
+<!-- intake.js first: it reads ?sent=1 before script.js strips it. script.js fires erh_form_sent for that arrival and tracks the call and text taps. -->
+<script src="intake.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

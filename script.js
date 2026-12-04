@@ -95,6 +95,13 @@
   if (f) f.addEventListener('submit', function(ev){
     if (window.dataLayer) window.dataLayer.push({event: 'erh_form', page: location.pathname});
     if (window.gtag) window.gtag('event', 'erh_form', {page_path: location.pathname});
+    /* Walkthrough prep (2026-12-03): remember who this is so walkthrough-prep.html does not ask again. contact.html's
+       stepper (intake.js) has already stored it with the chosen type; this covers the other form pages. Same-origin
+       sessionStorage only, cleared when the tab closes; nothing personal goes in a URL. */
+    try { if (!f.querySelector('.istep')) {
+      var gv = function(n){ var x = f.querySelector('[name="' + n + '"]'); return x ? x.value : ''; };
+      sessionStorage.setItem('erh_lead', JSON.stringify({name: gv('name'), phone: gv('phone'), email: gv('email'), type: gv('project-type'), slug: ''}));
+    } } catch (e) {}
     /* Lead pipe (2026-09-29): FormSubmit returned HTTP 500 on every browser POST that day and lost the
        lead, and its error page is what the visitor saw. Now: send the lead to the ERH-owned Apps Script
        backup (emails info@ + logs to the leads sheet) AND to FormSubmit's AJAX endpoint, then show our
@@ -145,6 +152,9 @@
         '<li style="margin-bottom:6px"><strong>Ivan, the owner, calls you.</strong> The same business day, Monday through Friday. After hours or on a weekend, by 5pm Mountain the next business day.</li>' +
         '<li style="margin-bottom:6px"><strong>A walkthrough.</strong> On site, or by photo and video if you are away.</li>' +
         '<li><strong>A written, line-item proposal</strong> within 48 hours of the walkthrough.</li></ol>' +
+        /* Walkthrough prep (2026-12-03): optional questions and photos, so the pricing inputs are in hand before the visit. */
+        '<p style="margin:0 0 6px"><a class="btn btn-primary" href="walkthrough-prep.html" style="width:100%">Answer a few quick questions</a></p>' +
+        '<p style="margin:0 0 12px;font-size:.88em;opacity:.8">Optional, about three minutes. It helps us arrive ready and gets you a firmer number sooner.</p>' +
         '<p style="margin:0">Sooner: call or text <a href="tel:+19703936239" data-evt="call">970-393-6239</a>.</p>';
       f.parentNode.insertBefore(box, f);
       /* instant, not smooth: a smooth scroll never finishes in a background tab, and the visitor must see this */

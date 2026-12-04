@@ -194,14 +194,19 @@ img{display:block;max-width:100%}
 .reach{display:grid;gap:12px}
 .reach a{display:flex;align-items:center;gap:16px;padding:17px 20px;border:1px solid var(--rule);border-radius:6px;background:var(--white);transition:border-color .15s,transform .15s,box-shadow .15s}
 .reach a:hover{border-color:var(--wood);transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.06)}
+.contact-grid>*{min-width:0}.reach a>span:last-child{min-width:0}.reach b{overflow-wrap:anywhere}
+@media(max-width:420px){.reach b{font-size:16.5px}.reach a{padding:15px 16px;gap:13px}}@media(max-width:380px){.reach b{font-size:15.5px}}
 .reach .ic{width:42px;height:42px;border-radius:50%;background:var(--forest);color:var(--cream);display:flex;align-items:center;justify-content:center;flex:0 0 auto}.reach .ic svg{width:20px;height:20px}
 .reach b{font-family:var(--display);font-size:19px;color:var(--ink);display:block}.reach small{font-size:12.5px;color:var(--charcoal);opacity:.7}
 form .fld{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}
 form label{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--charcoal)}
-form input,form select,form textarea{font-family:var(--body);font-size:15px;padding:12px 14px;border:1px solid var(--rule);background:var(--cream);border-radius:4px;color:var(--ink)}
+form input,form select,form textarea{font-family:var(--body);font-size:16px;padding:12px 14px;border:1px solid var(--rule);background:var(--cream);border-radius:4px;color:var(--ink)}
 form input:focus,form select:focus,form textarea:focus{border-color:var(--forest);background:#fff}
 form input:focus-visible,form select:focus-visible,form textarea:focus-visible{outline:3px solid var(--wood);outline-offset:2px;border-color:var(--forest)}
 form textarea{min-height:100px;resize:vertical}
+/* 2026-12-03: a dropdown is as wide as its longest option, and one long option pushed the contact form to 557px on a 390px phone
+   (carpentry: 391px). Fields now never outgrow their column. */
+form input,form select,form textarea{max-width:100%}form select{width:100%}form .fld{min-width:0}.form-2>*{min-width:0}
 .form-2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}@media(max-width:520px){.form-2{grid-template-columns:1fr}}
 .form-note{font-size:12.5px;color:var(--charcoal);opacity:.75;margin-top:4px}
 .band.forest .form-note{color:var(--cream)}
@@ -254,3 +259,51 @@ footer p{font-size:14.5px}
 @media(max-width:1080px){.brand-logo{height:44px}}
 .hero-logo{width:min(540px,80vw);height:auto;display:block;margin:0 auto;filter:drop-shadow(0 2px 28px rgba(0,0,0,.45))}
 .hdr .brand-logo--white{filter:drop-shadow(0 1px 7px rgba(0,0,0,.5))}
+
+/* ---- Guided intake (2026-12-03): the stepped request on contact.html + walkthrough-prep.html.
+   One decision per screen, big tap targets, contact details last. Behavior lives in intake.js.
+   Form fields are 16px sitewide (rule above, was 15px): below 16px iPhone Safari zooms the page on every tap into a field. ---- */
+.intake-count{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--forest);font-weight:600;margin:0}
+.intake-progress{height:6px;background:var(--rule-soft);border-radius:3px;overflow:hidden;margin:8px 0 22px}
+.intake-progress i{display:block;height:100%;width:0;background:var(--forest);border-radius:3px;transition:width .25s ease}
+.js .istep{display:none}.js .istep.on{display:block}
+.istep fieldset,#prep-stage fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}
+.istep legend,.iq{display:block;font-family:var(--display);font-weight:600;font-size:clamp(22px,5.6vw,29px);line-height:1.2;color:var(--ink);margin:0 0 8px;padding:0}
+.ihint{font-size:14.5px;line-height:1.5;color:var(--charcoal);opacity:.82;margin:0 0 16px;max-width:54ch}
+.iopts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.iopts.one{grid-template-columns:minmax(0,1fr)}
+@media(max-width:520px){.iopts{grid-template-columns:minmax(0,1fr)}.iopts.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.iopt{position:relative;display:flex;align-items:center;width:100%;min-height:58px;padding:13px 15px;border:1.5px solid var(--rule);border-radius:6px;background:#fff;color:var(--ink);font-family:var(--body);font-weight:600;font-size:15.5px;line-height:1.25;letter-spacing:0;text-transform:none;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .12s,background .12s,box-shadow .12s}
+.iopt input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.iopt:hover{border-color:var(--forest)}
+.iopt.sel,.iopt[aria-pressed="true"]{border-color:var(--forest);background:rgba(45,74,62,.08);box-shadow:inset 0 0 0 1px var(--forest)}
+.iopt:focus-visible{outline:3px solid var(--wood);outline-offset:2px}
+.iopt:has(input:focus-visible){outline:3px solid var(--wood);outline-offset:2px}
+.iopts.two .iopt{min-height:64px;font-size:15px}
+.iopt{min-width:0;overflow-wrap:break-word}
+@media(max-width:400px){.iopts.two .iopt{padding:12px 11px;font-size:14.5px}}
+@media(max-width:350px){.iopts.two .iopt{padding:12px 9px;font-size:13.5px}}
+.idims{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:420px}
+.idims .fld{margin:0}
+.itext{width:100%;max-width:520px;font-size:17px!important;min-height:54px}
+textarea.itext{min-height:120px}
+.inav{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:22px}
+.inav .btn{flex:1 1 180px}
+.ilink{background:none;border:0;padding:10px 4px;font-family:var(--body);font-size:14.5px;color:var(--forest);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}
+.ibox{padding:20px 22px;border:1px solid rgba(45,74,62,.25);border-left:4px solid var(--forest);border-radius:4px;background:#fff;margin:0 0 26px}
+.ibox p{margin:0 0 8px;font-size:15.5px;line-height:1.5}.ibox p:last-child{margin:0}
+#prep-plan{margin:14px 0 12px;padding:14px 0 2px;border-top:1px solid rgba(45,74,62,.2);border-bottom:1px solid rgba(45,74,62,.2)}#prep-plan p{margin:0 0 6px}#prep-plan ul{margin:0 0 12px;padding-left:20px}#prep-plan li{font-size:15.5px;line-height:1.5;margin:0 0 5px}
+#prep-banner{display:none}#prep-banner:target{display:block}
+.ifiles{font-size:14px;color:var(--forest);font-weight:600;margin-top:10px;min-height:20px}
+.ifail{font-size:14.5px;line-height:1.45;color:#8A2C1D;font-weight:600;margin:12px 0 0}
+.prep-top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 20px;border-bottom:1px solid var(--rule);background:#fff}
+.prep-top img{height:44px;width:auto}
+.prep-top a.call{font-family:var(--display);font-weight:700;font-size:16px;color:var(--ink);white-space:nowrap;padding:10px 0}
+.prep-main{max-width:680px;margin:0 auto;padding:26px 20px 70px}
+.prep-h1{font-size:clamp(28px,6.4vw,40px);margin:0 0 10px}
+@media(max-width:760px){body.prep-page{padding-bottom:0}}
+.prep-foot{max-width:680px;margin:0 auto;padding:0 20px 40px;font-size:12.5px;color:var(--charcoal);opacity:.75}
+.ifile{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.ifile-btn{width:100%;min-height:58px;font-size:16px;text-transform:none;letter-spacing:0}
+.ifile:focus-visible+.ifile-btn{outline:3px solid var(--wood);outline-offset:2px}
+.iopt:disabled,.btn:disabled{opacity:.6;cursor:default}
